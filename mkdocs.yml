@@ -1,5 +1,5 @@
 site_name: 深入理解 Physical AI 系统：从物理约束到具身芯片与架构
-site_description: 从物理约束推导具身系统设计：边缘 NPU、2.5D/3D NoC、SoC 仿真与 JEPA 世界模型
+site_description: 从物理约束推导具身系统设计：剖析 Physical AI 工作负载、计算机体系结构取舍、边缘 NPU、片上网络与世界模型协同设计
 site_url: https://lukebest.github.io/physical_ai_book/
 repo_url: https://github.com/lukebest/physical_ai_book
 repo_name: lukebest/physical_ai_book
@@ -67,7 +67,7 @@ nav:
       - 3. 具身工作负载与实时约束: 03-具身工作负载与实时约束.md
   - 二、芯片与互联:
       - 4. 边缘 NPU 与异构 SoC 架构: 04-边缘NPU与异构SoC架构.md
-      - 5. 2.5D/3D 芯粒与片上网络（NoC）: 05-2.5D与3D芯粒及片上网络.md
+      - 5. 片上网络与系统互联: 05-片上网络与系统互联.md
       - 6. 存储层次与片上 SRAM 调度: 06-存储层次与片上SRAM调度.md
       - 7. 片上与板级集体通信: 07-片上与板级集体通信.md
   - 三、仿真与系统:

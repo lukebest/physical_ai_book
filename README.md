@@ -3,7 +3,7 @@
 [![Build](https://github.com/lukebest/physical_ai_book/actions/workflows/book-site.yml/badge.svg)](https://github.com/lukebest/physical_ai_book/actions/workflows/book-site.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-> **从物理约束推导具身系统设计** —— 面向计算机体系结构、2.5D/3D NoC、边缘 NPU 与具身智能（VLA / JEPA 世界模型）的量化系统设计开源书稿。
+> **从物理约束推导具身系统设计** —— 面向具身智能与 Physical AI 零基础工程师和学习人员，系统剖析 Physical AI 工作负载、计算机体系结构取舍与端侧芯片/系统设计的开源书稿。
 
 本书借鉴 [《深入理解 AI Infra》](https://github.com/bojieli/ai-infra-book) 的工程化写作方法：单源 Markdown、量化下界先行、无 GPU 可复算的 Python 工具、自动化质检与持续发布。不同之处在于，本书把视野从云端 LLM 数据中心转向**有物理边界、硬实时截止时间和严格功耗预算的具身智能系统**。
 
@@ -13,8 +13,8 @@
 
 1. **谁在等这一帧？** —— 传感、表征、预测、规划到控制执行闭环的硬实时截止时间（deadline）在哪里？
 2. **每焦耳能算多少？** —— 在端侧 TDP、被动散热与电池续航约束下，有效算力与能效上限是多少？
-3. **哪条链路先饱和？** —— 传感器 IO、片上网络（NoC）、2.5D/3D Die-to-Die、DRAM 与板级总线谁是瓶颈？
-4. **多核/多芯粒如何同步？** —— 片上集体通信、屏障与状态一致性带来多少不可隐藏的尾延迟？
+3. **哪条链路先饱和？** —— 传感器 IO、片上网络（NoC）、DRAM 与板级总线谁是瓶颈？
+4. **多模块/多核如何同步？** —— 异构单元协作、集体通信、屏障与状态一致性带来多少不可隐藏的尾延迟？
 5. **模型失配或掉帧的物理代价是什么？** —— 确定性、尾延迟与安全降级如何决定系统可靠性边界？
 
 ## 内容目录
@@ -26,9 +26,9 @@
 | | 2 | [感知、VLA 与 JEPA 世界模型](manuscripts/02-感知、VLA与JEPA世界模型.md) | 视觉编码、潜在空间预测与动作头各自的计算与状态足迹有何不同？ |
 | | 3 | [具身工作负载与实时约束](manuscripts/03-具身工作负载与实时约束.md) | 多传感器融合、异步频率与硬实时截止时间如何塑造系统瓶颈？ |
 | **二、芯片与互联** | 4 | [边缘 NPU 与异构 SoC 架构](manuscripts/04-边缘NPU与异构SoC架构.md) | CPU、GPU、NPU、ISP 与 DSP 如何在 TOPS/W、面积和灵活度间取舍？ |
-| | 5 | [2.5D/3D 芯粒与片上网络（NoC）](manuscripts/05-2.5D与3D芯粒及片上网络.md) | 拓扑、路由、虚通道、TSV 与 Die-to-Die 互联如何决定片上延迟与带宽？ |
+| | 5 | [片上网络与系统互联](manuscripts/05-片上网络与系统互联.md) | 片上总线、NoC 拓扑、路由与 QoS 隔离如何决定多模态与快慢环并发下的带宽与尾延迟？ |
 | | 6 | [存储层次与片上 SRAM 调度](manuscripts/06-存储层次与片上SRAM调度.md) | 权重常驻、潜在状态缓存与传感器 DMA 如何避免外部 DRAM 带宽墙？ |
-| | 7 | [片上与板级集体通信](manuscripts/07-片上与板级集体通信.md) | 多核/多芯粒 AllReduce、Broadcast 与同步原语如何影响多模态与规划延迟？ |
+| | 7 | [片上与板级集体通信](manuscripts/07-片上与板级集体通信.md) | 多核/多芯片 AllReduce、Broadcast 与同步原语如何影响多模态与规划尾延迟？ |
 | **三、仿真与系统** | 8 | [SoC 与体系结构仿真方法论](manuscripts/08-SoC与体系结构仿真方法论.md) | 周期精确、事件驱动与 Trace 驱动仿真如何在精度和速度间取得平衡？ |
 | | 9 | [物理仿真与 Sim-to-Real 流水线](manuscripts/09-物理仿真与Sim-to-Real流水线.md) | 仿真步长、渲染管线与硬件在环（HIL）如何协同验证系统瓶颈？ |
 | | 10 | [编译器、算子融合与运行时调度](manuscripts/10-编译器、算子融合与运行时调度.md) | 静态图优化、量化、抢占与确定性内存分配如何压低尾延迟？ |
