@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "description": "Edge SoC and NPU hardware presets for Physical AI closed-loop budgeting (dense compute and nominal peak bandwidth).",
+  "presets": [
+    {
+      "id": "jetson-orin-nano-super-8gb",
+      "name": "Jetson Orin Nano Super (8GB)",
+      "memory_gb": 8.0,
+      "dram_bw_gbs": 102.0,
+      "sram_mb": 4.0,
+      "fp16_tflops_dense": 16.8,
+      "int8_tops_dense": 33.5,
+      "tdp_w": 25.0,
+      "compute_efficiency": 0.45,
+      "bw_efficiency": 0.70,
+      "notes": "Nominal LPDDR5 102 GB/s, 25 W max power mode; dense values ≈ 50% of 67 sparse INT8 TOPS datasheet figure."
+    },
+    {
+      "id": "jetson-agx-orin-64gb",
+      "name": "Jetson AGX Orin (64GB)",
+      "memory_gb": 64.0,
+      "dram_bw_gbs": 204.8,
+      "sram_mb": 4.0,
+      "fp16_tflops_dense": 68.8,
+      "int8_tops_dense": 137.5,
+      "tdp_w": 60.0,
+      "compute_efficiency": 0.50,
+      "bw_efficiency": 0.72,
+      "notes": "Nominal LPDDR5 204.8 GB/s, 60 W MAXN mode; dense values ≈ 50% of 275 sparse INT8 TOPS datasheet figure."
+    },
+    {
+      "id": "edge-npu-15w",
+      "name": "Generic Edge NPU (15W)",
+      "memory_gb": 16.0,
+      "dram_bw_gbs": 68.0,
+      "sram_mb": 32.0,
+      "fp16_tflops_dense": 16.0,
+      "int8_tops_dense": 32.0,
+      "tdp_w": 15.0,
+      "compute_efficiency": 0.55,
+      "bw_efficiency": 0.75,
+      "notes": "Illustrative 15 W passive-cooled robotics SoC with 32 MB on-chip scratchpad SRAM."
+    },
+    {
+      "id": "edge-npu-45w",
+      "name": "Generic Robotics NPU (45W)",
+      "memory_gb": 32.0,
+      "dram_bw_gbs": 153.6,
+      "sram_mb": 64.0,
+      "fp16_tflops_dense": 64.0,
+      "int8_tops_dense": 128.0,
+      "tdp_w": 45.0,
+      "compute_efficiency": 0.55,
+      "bw_efficiency": 0.75,
+      "notes": "Illustrative 45 W mobile-robot / humanoid SoC with 64 MB on-chip SRAM and LPDDR5X."
+    }
+  ]
+}

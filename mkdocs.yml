@@ -1,0 +1,83 @@
+site_name: 深入理解 Physical AI 系统：从物理约束到具身芯片与架构
+site_description: 从物理约束推导具身系统设计：剖析 Physical AI 工作负载、计算机体系结构取舍、边缘 NPU、片上网络与世界模型协同设计
+site_url: https://lukebest.github.io/physical_ai_book/
+repo_url: https://github.com/lukebest/physical_ai_book
+repo_name: lukebest/physical_ai_book
+docs_dir: manuscripts
+site_dir: site
+use_directory_urls: false
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: 切换深色模式
+    - scheme: slate
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: 切换浅色模式
+
+plugins:
+  - search:
+      lang: [zh, en]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/name:pymdownx.slugs.uslugify
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - assets/math.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+extra_css:
+  - assets/reading.css
+
+nav:
+  - 前言: 00-前言.md
+  - 一、问题与模型:
+      - 1. 初识 Physical AI 系统: 01-初识Physical-AI系统.md
+      - 2. 感知、VLA 与 JEPA 世界模型: 02-感知、VLA与JEPA世界模型.md
+      - 3. 具身工作负载与实时约束: 03-具身工作负载与实时约束.md
+  - 二、芯片与互联:
+      - 4. 边缘 NPU 与异构 SoC 架构: 04-边缘NPU与异构SoC架构.md
+      - 5. 片上网络与系统互联: 05-片上网络与系统互联.md
+      - 6. 存储层次与片上 SRAM 调度: 06-存储层次与片上SRAM调度.md
+      - 7. 片上与板级集体通信: 07-片上与板级集体通信.md
+  - 三、仿真与系统:
+      - 8. SoC 与体系结构仿真方法论: 08-SoC与体系结构仿真方法论.md
+      - 9. 物理仿真与 Sim-to-Real 流水线: 09-物理仿真与Sim-to-Real流水线.md
+      - 10. 编译器、算子融合与运行时调度: 10-编译器、算子融合与运行时调度.md
+  - 四、闭环与部署:
+      - 11. 端侧世界模型与规划协同设计: 11-端侧世界模型与规划协同设计.md
+      - 12. 端边云协同与安全可靠性: 12-端边云协同与安全可靠性.md
+
+validation:
+  links:
+    anchors: info
