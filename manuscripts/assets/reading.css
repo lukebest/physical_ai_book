@@ -37,3 +37,11 @@
 .md-typeset blockquote {
   border-left-width: 0.2rem;
 }
+
+.md-typeset .arithmatex,
+.md-typeset mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.2rem 0;
+}
